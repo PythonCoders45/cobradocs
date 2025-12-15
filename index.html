@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cobra Language Documentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin:0; font-family: "Segoe UI", Arial, sans-serif; background:#fff; color:#222; }
+    header { background:#306998; color:#fff; padding:15px 20px; }
+    header h1 { margin:0; font-size:24px; }
+    nav.top { margin-top:10px; }
+    nav.top a { color:#ffd43b; margin-right:15px; text-decoration:none; }
+    nav.top a:hover { text-decoration:underline; }
+    .container { display:flex; }
+    aside { width:220px; background:#f5f5f5; border-right:1px solid #ddd; padding:20px; }
+    aside h2 { font-size:16px; margin-top:0; }
+    aside ul { list-style:none; padding:0; }
+    aside li { margin:8px 0; }
+    aside a { color:#306998; text-decoration:none; }
+    aside a:hover { text-decoration:underline; }
+    main { flex:1; padding:20px; }
+    main h2 { border-bottom:1px solid #ddd; padding-bottom:5px; margin-top:30px; }
+    pre { background:#eee; padding:12px; border-radius:4px; overflow:auto; }
+    code { font-family: Consolas, monospace; font-size:14px; }
+    footer { background:#f5f5f5; border-top:1px solid #ddd; padding:15px 20px; text-align:center; font-size:14px; color:#555; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Cobra Programming Language</h1>
+  <nav class="top">
+    <a href="#intro">Introduction</a>
+    <a href="#modules">Library Reference</a>
+    <a href="#examples">Tutorials</a>
+    <a href="#download">Download</a>
+  </nav>
+</header>
+
+<div class="container">
+  <aside>
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#download">Download</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <section id="intro">
+      <h2>Introduction</h2>
+      <p>Cobra is a pragmatic programming language with batteries included: web, database, GUI, OS, ML, and plotting. This documentation provides tutorials, API references, and code snippets.</p>
+    </section>
+
+    <section id="modules">
+      <h2>Library Reference</h2>
+
+      <h3>File Handling</h3>
+      <pre><code>use file
+
+f = File("notes.txt", mode="w")
+f.write("Cobra makes file I/O easy.")
+f.close()</code></pre>
+
+      <h3>Math & Arrays</h3>
+      <pre><code>use num
+
+a = array(1, 2, 3, 4, 5)
+b = sin(a)
+b.show("sin(a)")</code></pre>
+
+      <h3>DataFrame</h3>
+      <pre><code>use pandas
+
+df = DataFrame()
+df.add_column("Name", ["Alice","Bob"])
+df.add_column("Age", [30,25])
+df.show()</code></pre>
+
+      <h3>Web Routing</h3>
+      <pre><code>use web
+
+app = App()
+app.get("/", fn(req) {
+    return Response.html("&lt;h1&gt;Welcome to Cobra Web&lt;/h1&gt;")
+})
+app.run()</code></pre>
+
+      <h3>GUI (Tinker)</h3>
+      <pre><code>use gui.tinker
+
+win = Window("Cobra GUI", 400, 300)
+btn = Button("btn", "Click Me", 50, 100, fn() {
+    print("Button clicked!")
+})
+win.add(btn)
+win.mainloop()</code></pre>
+
+      <h3>Plotting</h3>
+      <pre><code>use gui.matplotlib
+
+fig = Figure()
+fig.plot([0,1,2,3], [0,1,4,9], label="Squares", color="blue")
+fig.savefig("plot.svg")</code></pre>
+
+      <h3>OS Control</h3>
+      <pre><code>use os
+
+print("Current dir:", os.getcwd())
+print("CPU cores:", os.cpu_count())</code></pre>
+
+      <h3>Trainer (ML)</h3>
+      <pre><code>use trainer
+
+t = Trainer()
+t.train_linear("data.csv")
+t.train_logistic("data.csv")</code></pre>
+    </section>
+
+    <section id="examples">
+      <h2>Tutorials</h2>
+      <pre><code>// Full demo: web + db + plot
+use web
+use database.mysql
+use gui.matplotlib
+
+app = App()
+db = MySQL()
+db.connect("localhost","root","password","testdb")
+
+app.get("/users", fn(req) {
+    rows = db.query("SELECT id, name FROM users")
+    return Response.json(rows)
+})
+
+fig = Figure()
+fig.plot([0,1,2,3], [0,1,4,9], label="Squares", color="blue")
+fig.savefig("plot.svg")</code></pre>
+    </section>
+
+    <section id="download">
+      <h2>Download</h2>
+      <p>Get the latest release of Cobra:</p>
+      <pre><code>git clone https://example.com/cobra.git
+cd cobra
+make
+./cobra</code></pre>
+    </section>
+  </main>
+</div>
+
+<footer>
+  &copy; 2025 Your Name or Company — Licensed under Proprietary Software License
+</footer>
+
+</body>
+</html>
